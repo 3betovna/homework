@@ -1,0 +1,97 @@
+.menu__list {
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+.menu__list-link {
+    position: relative;
+    font-weight: 400;
+    line-height: 120%;
+    text-transform: uppercase;
+    color: #000;
+    font-size: 14px;
+}
+
+.menu__list-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: #000;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-time);
+    pointer-events: none;
+}
+
+.menu__list-link:hover::before {
+    transform: scaleX(1);
+}
+
+
+.menu__dropdown {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.menu__dropdown::after {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 8px;
+    background: url("../../icons/arrow-down.svg") no-repeat center / contain;
+    transition: transform var(--transition-time);
+}
+
+.menu__dropdown-wrapper {
+    position: relative;
+}
+
+.menu__dropdown-wrapper.open .menu__dropdown::after {
+    transform: rotate(180deg);
+}
+
+.menu__sublist {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    min-width: 180px;
+    margin: 0;
+    padding: 16px 0 0;
+    list-style: none;
+}
+
+.menu__dropdown-wrapper.open .menu__sublist {
+    display: block;
+}
+
+.menu__sublist-item {
+    background-color: #fff;
+    border-bottom: 1px solid #00000014;
+}
+
+.menu__sublist-item:first-child {
+    border-top: 1px solid #00000014;
+}
+
+.menu__sublist-link {
+    display: block;
+    padding: 12px 16px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 120%;
+    text-transform: uppercase;
+    color: #000;
+    text-decoration: none;
+    transition: background-color var(--transition-time), color var(--transition-time);
+}
+
+.menu__sublist-link:hover {
+    background-color: #f5f5f5;
+}
